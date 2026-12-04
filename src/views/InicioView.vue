@@ -1,10 +1,11 @@
 <script setup>
 import { computed, ref } from 'vue'
 import BuscadorPlataforma from '../components/BuscadorPlataforma.vue'
+import FormularioResena from '../components/FormularioResena.vue'
 import ListaJuegos from '../components/ListaJuegos.vue'
 import { useJuegos } from '../composables/useJuegos'
 
-const { juegos, toggleFavorito, eliminarJuego } = useJuegos()
+const { juegos, toggleFavorito, agregarResena, eliminarJuego } = useJuegos()
 
 const busqueda = ref('')
 const plataforma = ref('Todas')
@@ -27,6 +28,8 @@ function limpiarFiltros() {
 
 <template>
   <section>
+    <FormularioResena @agregar-resena="agregarResena" />
+
     <BuscadorPlataforma
       v-model:busqueda="busqueda"
       v-model:plataforma="plataforma"
