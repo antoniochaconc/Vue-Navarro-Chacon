@@ -34,16 +34,21 @@ const emit = defineEmits(['toggle-favorito', 'eliminar'])
         :class="{ activo: juego.favorito }"
         @click="emit('toggle-favorito', juego.id)"
       >
-        {{ juego.favorito ? '★ Imprescindible' : '☆ Marcar imprescindible' }}
+        {{ juego.favorito ? '★ Imprescindible' : '☆ Imprescindible' }}
       </button>
 
-      <button
-        type="button"
-        class="btn btn-peligro"
-        @click="emit('eliminar', juego.id)"
-      >
-        Eliminar
-      </button>
+      <div style="display: flex; gap: 0.45rem; align-items: center">
+        <RouterLink :to="`/juego/${juego.id}`" class="btn btn-secundario" style="padding: 0.45rem 0.75rem; font-size: 0.85rem">
+          Ver ficha
+        </RouterLink>
+        <button
+          type="button"
+          class="btn btn-peligro"
+          @click="emit('eliminar', juego.id)"
+        >
+          Eliminar
+        </button>
+      </div>
     </div>
   </article>
 </template>
