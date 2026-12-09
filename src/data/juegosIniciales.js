@@ -1,3 +1,4 @@
+// Catálogo inicial de ejemplo que se carga la primera vez si no hay datos en localStorage.
 export const JUEGOS_INICIALES = [
   {
     id: 1,
@@ -45,6 +46,7 @@ export const JUEGOS_INICIALES = [
   },
 ]
 
+// Lista maestra de plataformas usada tanto en el filtro del buscador como en el selector del formulario.
 export const PLATAFORMAS = [
   'Todas',
   'PC',

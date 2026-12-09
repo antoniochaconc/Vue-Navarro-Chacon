@@ -1,11 +1,15 @@
 <script setup>
+// Componente de formulario controlado con validación manual para crear nuevas reseñas.
 import { reactive, ref } from 'vue'
 import { PLATAFORMAS } from '../data/juegosIniciales'
 
+// Emite el evento 'agregar-resena' hacia InicioView con los datos ya validados.
 const emit = defineEmits(['agregar-resena'])
 
+// Excluimos 'Todas' porque un juego concreto debe pertenecer a una plataforma específica.
 const plataformasDisponibles = PLATAFORMAS.filter((p) => p !== 'Todas')
 
+// reactive() agrupa todos los campos del formulario en un único objeto reactivo enlazado con v-model.
 const formulario = reactive({
   titulo: '',
   plataforma: plataformasDisponibles[0],
@@ -15,8 +19,10 @@ const formulario = reactive({
   favorito: false,
 })
 
+// ref() que almacena un diccionario { campo: mensajeError } para mostrar fallos debajo de cada input.
 const errores = ref({})
 
+// Valida todos los campos antes de enviar; devuelve true si no hay errores.
 function validar() {
   const nuevosErrores = {}
 
@@ -41,6 +47,7 @@ function validar() {
   return Object.keys(nuevosErrores).length === 0
 }
 
+// Gestiona el envío: valida, emite los datos limpios al padre y resetea el formulario.
 function enviarFormulario() {
   if (!validar()) return
 
@@ -53,6 +60,7 @@ function enviarFormulario() {
     favorito: formulario.favorito,
   })
 
+  // Restablecemos los valores por defecto tras publicar la reseña.
   formulario.titulo = ''
   formulario.plataforma = plataformasDisponibles[0]
   formulario.genero = ''
@@ -67,6 +75,8 @@ function enviarFormulario() {
   <section class="panel" aria-label="Añadir nueva reseña">
     <h2 style="margin-top: 0">Añadir nueva reseña</h2>
 
+    <!-- novalidate desactiva los globos nativos del navegador para usar nuestra validación en Vue;
+         @submit.prevent evita la recarga de página al enviar el formulario -->
     <form class="form-grid" novalidate @submit.prevent="enviarFormulario">
       <div class="campo">
         <label for="titulo-juego">Título del juego *</label>

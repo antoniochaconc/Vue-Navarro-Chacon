@@ -1,4 +1,6 @@
 <script setup>
+// Componente de cabecera global: muestra la marca, los enlaces de navegación y los contadores.
+// Recibe los totales como props desde App.vue para mantener el componente desacoplado y presentacional.
 defineProps({
   totalJuegos: {
     type: Number,
@@ -14,6 +16,7 @@ defineProps({
 <template>
   <header class="cabecera">
     <div class="cabecera-interior">
+      <!-- RouterLink navega entre vistas sin recargar la página (comportamiento SPA) -->
       <RouterLink to="/" class="marca">
         <span class="marca-icono">WG</span>
         <div>
@@ -27,6 +30,7 @@ defineProps({
         <RouterLink to="/favoritos" class="nav-link">Imprescindibles</RouterLink>
       </nav>
 
+      <!-- Contadores reactivos que reflejan en tiempo real las reseñas y favoritos guardados -->
       <div class="nav-links">
         <span class="badge-contador">
           Reseñas: <strong>{{ totalJuegos }}</strong>

@@ -1,12 +1,16 @@
 <script setup>
+// Vista de detalle (/juego/:id): muestra la ficha completa de un videojuego concreto.
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useJuegos } from '../composables/useJuegos'
 
+// useRoute() da acceso a los parámetros de la URL actual (route.params.id).
+// useRouter() permite navegar programáticamente (ej. botón "Volver al catálogo").
 const route = useRoute()
 const router = useRouter()
 const { obtenerPorId, toggleFavorito } = useJuegos()
 
+// Propiedad computada que busca el juego correspondiente al id de la ruta de forma reactiva.
 const juego = computed(() => obtenerPorId(route.params.id))
 </script>
 
@@ -18,6 +22,7 @@ const juego = computed(() => obtenerPorId(route.params.id))
       </button>
     </div>
 
+    <!-- Si existe el juego, mostramos su ficha; si el id no existe, mostramos un aviso -->
     <article v-if="juego" class="detalle-card">
       <div class="detalle-cabecera">
         <div>
